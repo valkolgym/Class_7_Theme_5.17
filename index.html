@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python: середовище програмування</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f7fb;--card:#fff;--tx:#1c2433;--mut:#5a6578;--pri:#2f6fdb;--acc:#f5b82e;--ok:#1f9d55;--bad:#d64545;--code:#0f1724;--codetx:#e6edf7;--bd:#dde4ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1420;--card:#172033;--tx:#e8eef9;--mut:#9aa7bd;--pri:#6aa0ff;--acc:#f5c85a;--ok:#4cc582;--bad:#ff7b7b;--code:#0a0f19;--codetx:#e6edf7;--bd:#2a3550}}
+:root[data-theme="dark"]{--bg:#0e1420;--card:#172033;--tx:#e8eef9;--mut:#9aa7bd;--pri:#6aa0ff;--acc:#f5c85a;--ok:#4cc582;--bad:#ff7b7b;--code:#0a0f19;--codetx:#e6edf7;--bd:#2a3550}
+html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav a{white-space:nowrap;color:var(--tx);text-decoration:none;padding:6px 12px;border-radius:20px;font-size:14px}
+nav a:hover{background:var(--pri);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{text-align:center;padding:48px 20px 20px;background:linear-gradient(135deg,#2f6fdb,#6a4fd8);color:#fff}
+header h1{margin:0 0 8px;font-size:clamp(28px,6vw,46px)}
+header p{margin:0 auto;max-width:620px;opacity:.92}
+main{max-width:900px;margin:auto;padding:12px 16px 60px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px;margin:22px 0}
+h2{margin:0 0 12px;color:var(--pri);font-size:26px}
+h3{margin:18px 0 6px}
+.def{border-left:5px solid var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{border:1px solid var(--bd);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--pri) 7%,transparent)}
+.tile b{display:block;font-size:30px}
+pre,.term{background:var(--code);color:var(--codetx);padding:14px;border-radius:12px;overflow-x:auto;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;white-space:pre}
+.k{color:#ffa94d}.f{color:#c792ea}.s{color:#7ee787}.c{color:#ff7b7b}
+input,select,textarea,button{font:inherit;color:var(--tx)}
+input,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%}
+label{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+button{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+.lab{background:var(--bg);border:1px dashed var(--bd);border-radius:14px;padding:14px;margin-top:12px}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:14px;background:var(--pri);color:#fff}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.steps li{padding:6px 10px;border-radius:8px;animation:hl 8s infinite;margin:4px 0}
+.steps li:nth-child(2){animation-delay:2s}.steps li:nth-child(3){animation-delay:4s}.steps li:nth-child(4){animation-delay:6s}
+@keyframes hl{0%,22%{background:color-mix(in srgb,var(--acc) 40%,transparent)}25%,100%{background:transparent}}
+.float{animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px)}}
+.blink{animation:bk 1s steps(2) infinite}@keyframes bk{50%{opacity:0}}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd);margin:6px 0}
+.opt.right{background:var(--ok);color:#fff}.opt.wrong{background:var(--bad);color:#fff}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><g class="float"><rect x="20" y="10" width="110" height="70" rx="10" fill="#fff" opacity=".95"/><rect x="30" y="20" width="90" height="50" rx="5" fill="#0f1724"/><text x="36" y="42" fill="#7ee787" font-family="monospace" font-size="13">&gt;&gt;&gt; print(</text><text x="36" y="60" fill="#ffa94d" font-family="monospace" font-size="13">"Привіт!")</text><rect x="10" y="84" width="130" height="10" rx="5" fill="#fff" opacity=".9"/></g></svg>
+<h1>Середовище програмування Python</h1>
+<p>Тема 17 · Розділ 5 «Графічне програмування». Дізнайтесь, що таке програмування, як писати код у IDLE, що таке змінні та як працює команда print().</p>
+</header>
+<nav>
+<a href="#prog">Програмування</a><a href="#python">Python</a><a href="#interp">Інтерпретатор</a><a href="#idle">IDLE</a><a href="#syntax">Синтаксис</a><a href="#vars">Величини</a><a href="#print">print()</a><a href="#practice">Практика</a><a href="#quiz">Тест</a>
+</nav>
+<main>
+
+<section id="prog">
+<h2>1. Що таке програмування</h2>
+<div class="def"><b>Програмування</b> — це процес створення програмного коду, який керує поведінкою комп’ютера чи іншого обчислювального пристрою. Простими словами, це дія, яку повинен виконати комп’ютер.</div>
+<div class="def"><b>Алгоритм</b> — набір чітких і послідовних інструкцій, які вказують комп’ютеру, як виконати конкретне завдання.</div>
+<h3>Приклад алгоритму: «Заварити чай» (кроки підсвічуються по черзі)</h3>
+<ol class="steps"><li>Налити воду в чайник і закип’ятити</li><li>Покласти пакетик чаю в чашку</li><li>Залити пакетик окропом</li><li>Почекати 3 хвилини і насолоджуватися</li></ol>
+<p>Комп’ютер так само виконує команди одну за одною, тому інструкції мають бути точними.</p>
+<h3>Мови програмування</h3>
+<p><b>Мови програмування</b> — спеціальні мови, якими користувачі спілкуються з комп’ютером, формуючи програмний код. Сьогодні їх існує понад 300, і кожна має свою сферу застосування.</p>
+</section>
+
+<section id="python">
+<h2>2. Мова програмування Python</h2>
+<p>Python — мова високого рівня, досить «молода», але дуже популярна. Її розробив Гвідо ван Россум, першу версію (0.9.0) випущено в лютому 1991 року.</p>
+<svg width="320" height="120" viewBox="0 0 320 120" aria-label="Схематичні змійки"><g class="float"><path d="M30 80 q40 -60 80 -10 t80 -10" stroke="#2f6fdb" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="196" cy="62" r="4" fill="#fff"/></g><g class="float" style="animation-delay:.8s"><path d="M290 40 q-40 60 -80 10 t-80 10" stroke="#f5b82e" stroke-width="22" fill="none" stroke-linecap="round" opacity=".9"/></g></svg>
+<h3>Переваги</h3>
+<div class="grid">
+<div class="tile"><b>1</b>Синтаксис зрозумілий і легко читається, подібний до англійської мови</div>
+<div class="tile"><b>2</b>Вдалий вибір першої мови в навчанні програмуванню</div>
+<div class="tile"><b>3</b>Стандартна бібліотека містить багато корисних функцій</div>
+</div>
+<p>Програми на Python зазвичай містять менше рядків, ніж на деяких інших мовах. Потрібне програмне забезпечення, зокрема середовища розробки, переважно безкоштовне.</p>
+<h3>Де застосовується Python</h3>
+<div class="grid">
+<div class="tile">🎮 <b style="font-size:16px">Ігри та графіка</b>Створення ігор і комп’ютерної графіки</div>
+<div class="tile">🖥️ <b style="font-size:16px">Програми з інтерфейсом</b>Вікна, кнопки, меню</div>
+<div class="tile">🤖 <b style="font-size:16px">Штучний інтелект</b>Навчання та робота нейромереж</div>
+<div class="tile">🌐 <b style="font-size:16px">Веброзробка</b>Сайти й сервіси</div>
+</div>
+</section>
+
+<section id="interp">
+<h2>3. Як виконується програма</h2>
+<div class="def"><b>Програмний код</b> — набір інструкцій, написаних мовою програмування, які визначають, як має виконуватися програма.</div>
+<div class="def"><b>Інтерпретатор</b> — програма чи середовище, що виконує програмний код: читає кожну команду, перетворює її на машинний код і виконує.</div>
+<div class="def"><b>Компілятор</b> — програма, яка перетворює програмний код у бінарний код, зрозумілий комп’ютеру. Компіляція відбувається перед виконанням, після неї програму можна запускати багато разів без повторної компіляції.</div>
+<svg width="640" height="150" viewBox="0 0 640 150" role="img" aria-label="Схема роботи інтерпретатора">
+<rect x="10" y="40" width="130" height="60" rx="10" fill="var(--pri)"/><text x="75" y="76" fill="#fff" text-anchor="middle" font-size="16">Код Python</text>
+<rect x="255" y="40" width="130" height="60" rx="10" fill="#6a4fd8"/><text x="320" y="76" fill="#fff" text-anchor="middle" font-size="16">Інтерпретатор</text>
+<rect x="500" y="40" width="130" height="60" rx="10" fill="var(--ok)"/><text x="565" y="76" fill="#fff" text-anchor="middle" font-size="16">Результат</text>
+<path d="M140 70H255M385 70H500" stroke="var(--mut)" stroke-width="3" stroke-dasharray="6 5"/>
+<circle r="8" fill="var(--acc)"><animateMotion dur="3s" repeatCount="indefinite" path="M140 70H255"/></circle>
+<circle r="8" fill="var(--acc)"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M385 70H500"/></circle>
+<text x="320" y="130" fill="var(--mut)" text-anchor="middle" font-size="14">команда за командою → машинний код → виконання</text></svg>
+</section>
+
+<section id="idle">
+<h2>4. Де писати код: середовище IDLE</h2>
+<p>Для ПК — IDLE Python, для смартфонів — Pydroid3, онлайн-версія — OnlineGDB. Встановлення: завантажте інсталятор зі сайту python.org, запустіть його і натисніть <b>Install Now</b>.</p>
+<p>Запуск IDLE: <b>Пуск → Всі програми → Python → IDLE (Python)</b>. Відкриється командна оболонка з символом <code>&gt;&gt;&gt;</code> — це командний рядок, де вводиться команда, що виконується після натискання Enter.</p>
+<div class="term">Python 3.11.5 ... on win32
+Type "help", "copyright", "credits" or "license()" for more information.
+&gt;&gt;&gt; <span class="blink">▌</span></div>
+<h3>Покроково: ваша перша програма</h3>
+<div class="grid">
+<div class="tile"><b>1</b>File → New File — відкриється редактор коду</div>
+<div class="tile"><b>2</b>Введіть код програми у вікні редактора</div>
+<div class="tile"><b>3</b>File → Save (Ctrl+S) — збережіть файл</div>
+<div class="tile"><b>4</b>Run → Run Module (F5) — запустіть програму</div>
+</div>
+<pre><span class="f">print</span>(<span class="s">"Додавання двох чисел"</span>)
+a = 5
+<span class="f">print</span> (<span class="s">"Перше число:"</span>, a)
+b = 5
+<span class="f">print</span> (<span class="s">"Друге число:"</span>, b)
+s = a + b
+<span class="f">print</span> (<span class="s">"Сума чисел:"</span>, s)</pre>
+<button id="runDemo">▶ Run Module</button>
+<div class="term" id="demoOut" style="min-height:90px">Натисніть кнопку, щоб запустити програму…</div>
+</section>
+
+<section id="syntax">
+<h2>5. Алфавіт і синтаксис</h2>
+<p>Алфавіт мови Python містить:</p>
+<div class="grid">
+<div class="tile">Великі (A…Z) та малі (a…z) літери латинського алфавіту</div>
+<div class="tile">Цифри: 1 2 3 4 5 6 7 8 9 0</div>
+<div class="tile">Операції: <code>+ - * ** / // % == != &lt; &gt; &lt;= &gt;=</code> та інші</div>
+<div class="tile">Роздільники: <code>( ) [ ] { } , : . ; = += -=</code></div>
+</div>
+<p>Розмір літер має значення: великі та малі літери вважаються різними. Символи <code>$</code> і <code>?</code> не використовують.</p>
+<div class="def"><b>Синтаксис</b> — набір правил, які визначають, як правильно структурувати код. Неправильно написаний код спричиняє помилки під час виконання.</div>
+<h3>Кольори в IDLE</h3>
+<p><span class="f">фіолетовий</span> — команди (print, input); <span class="k">помаранчевий</span> — службові слова (if, for, while); <span class="s">зелений</span> — рядки в лапках; чорний — інший текст; <span class="c">червоний</span> — коментарі та помилки.</p>
+<h3>Коментарі</h3>
+<p>Коментарі додають пояснення до коду й ігноруються інтерпретатором. Однорядковий починається з <code>#</code>, багаторядковий записують у потрійних лапках.</p>
+<pre><span class="c"># Це однорядковий коментар</span>
+<span class="f">print</span>(<span class="s">"Додавання двох чисел"</span>)
+a = 5
+b = 8 <span class="c"># це також коментар</span>
+s = a + b
+<span class="f">print</span>(<span class="s">"Сума чисел:"</span>, s)
+
+<span class="c">'''Це багаторядковий коментар
+або рядок документації'''</span></pre>
+</section>
+
+<section id="vars">
+<h2>6. Величини, змінні та типи даних</h2>
+<div class="def"><b>Величина</b> — іменований контейнер для зберігання даних певного типу. Характеристики: <b>ім’я</b> (змінна), <b>значення</b> та <b>тип даних</b>. Оператор присвоєння — знак <code>=</code>.</div>
+<svg width="360" height="130" viewBox="0 0 360 130" role="img" aria-label="Змінна як коробка"><text x="180" y="22" text-anchor="middle" fill="var(--tx)" font-size="16">number = 34</text><g class="float"><rect x="110" y="40" width="140" height="70" rx="8" fill="#c8913a"/><rect x="110" y="40" width="140" height="16" rx="4" fill="#a8741f"/><text x="180" y="92" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">34</text></g><text x="60" y="80" fill="var(--mut)" font-size="13" text-anchor="middle">ім’я: number</text><text x="305" y="80" fill="var(--mut)" font-size="13" text-anchor="middle">значення: 34</text></svg>
+<h3>Правила імен змінних</h3>
+<ul><li>починається з літери або підкреслення;</li><li>не може починатися з цифри;</li><li>містить лише латинські літери, цифри та підкреслення;</li><li>чутливе до регістру: age, Age і AGE — три різні змінні.</li></ul>
+<h3>Основні типи даних</h3>
+<div class="grid">
+<div class="tile"><b style="font-size:18px">int</b>Цілі числа: <code>x = 42</code></div>
+<div class="tile"><b style="font-size:18px">float</b>Дійсні числа: <code>pi = 3.1415926</code></div>
+<div class="tile"><b style="font-size:18px">str</b>Рядки: <code>s = 'Привіт, світ!'</code></div>
+<div class="tile"><b style="font-size:18px">bool</b>Логічні: <code>True</code> або <code>False</code></div>
+</div>
+<h3>Зміна типів</h3>
+<pre>int(3.5)  = 3      float(5)  = 5.0     str(5)   = '5'
+int('10') = 10     float('10') = 10.0  str(3.5) = '3.5'</pre>
+<h3>Способи запису змінних</h3>
+<pre>number = 6
+name = 'Inna'
+a, b, car = 5, 4.7, 'Mercedes'   <span class="c"># кілька в одному рядку</span>
+x = y = 5                        <span class="c"># однакові значення</span></pre>
+<div class="lab"><b>🧪 Лабораторія змінної:</b> введіть ім’я та значення — перевіримо правила й визначимо тип.
+<div class="row"><div><label>Ім’я змінної</label><input id="vn" value="number"></div><div><label>Значення</label><input id="vv" value="34"></div></div>
+<p id="vres" style="margin:10px 0 0"></p></div>
+</section>
+
+<section id="print">
+<h2>7. Команда виводу print()</h2>
+<p>Функція <code>print()</code> виводить інформацію в консоль (на екран). Спочатку пишемо команду, а в дужках — що вивести: число, текст чи змінну. Текст беруть в одинарні або подвійні лапки; число в лапках комп’ютер сприймає як текст.</p>
+<pre><span class="f">print</span>(7)
+<span class="f">print</span>(<span class="s">"Я вивчаю Python"</span>)
+<span class="f">print</span>(13-5)
+<span class="c"># Результат: 7 / Я вивчаю Python / 8</span></pre>
+<p>Кілька значень виводять через кому: <code>print('5 + 7 =', 5 + 7)</code> дасть <code>5 + 7 = 12</code>. Багато рядків тексту виводять у потрійних лапках.</p>
+<h3>Параметри sep та end</h3>
+<p><code>sep</code> — роздільник між об’єктами (за замовчуванням пробіл), <code>end</code> — символ у кінці виводу (за замовчуванням <code>\n</code>, новий рядок).</p>
+<h3>Escape-послідовності</h3>
+<p><code>\'</code> одинарна лапка · <code>\"</code> подвійна лапка · <code>\\</code> зворотний слеш · <code>\n</code> новий рядок · <code>\t</code> табуляція. Наприклад: <code>print('комп\'ютер')</code>.</p>
+<div class="lab"><b>🧪 Пісочниця print():</b> значення вводьте через « ; »
+<label>Значення (числа без лапок, текст теж)</label><input id="pv" value="Привіт; Olga; 7">
+<div class="row"><div><label>sep=</label><input id="ps" value=" "></div><div><label>end= (можна \n)</label><input id="pe" value="\n"></div></div>
+<p style="margin:10px 0 4px;color:var(--mut)">Код:</p><div class="term" id="pcode" style="margin:0"></div>
+<p style="margin:10px 0 4px;color:var(--mut)">Результат:</p><div class="term" id="pout" style="margin:0"></div></div>
+</section>
+
+<section id="practice">
+<h2>8. Приклади застосування</h2>
+<h3>Периметр трикутника</h3>
+<pre>a = 5
+b = 7
+c = 6
+P = a + b + c
+<span class="f">print</span>(<span class="s">'P ='</span>, P)</pre>
+<div class="lab"><b>🧪 Змініть сторони (можна десяткові дроби):</b>
+<div class="row"><div><label>a</label><input id="ta" type="number" step="any" value="5"></div><div><label>b</label><input id="tb" type="number" step="any" value="7"></div><div><label>c</label><input id="tc" type="number" step="any" value="6"></div></div>
+<div class="term" id="tout" style="margin-bottom:0"></div></div>
+<h3>Вивід у заданому форматі (sep та end)</h3>
+<pre>name = <span class="s">'Христина'</span>
+age = 12
+subject = <span class="s">'інформатика'</span>
+<span class="f">print</span>(name, age, subject, sep=<span class="s">';'</span>, end=<span class="s">'.'</span>)
+<span class="c"># Христина;12;інформатика.</span></pre>
+<h3>Сума покупки</h3>
+<pre>xlib = 28
+moloko = 42.5
+syr = 135.9
+<span class="f">print</span>(<span class="s">'Разом:'</span>, xlib + moloko + syr, <span class="s">'грн'</span>)
+<span class="c"># Разом: 206.4 грн</span></pre>
+<h3>Привітання зі змінними</h3>
+<pre>name = <span class="s">'Olga'</span>
+<span class="f">print</span>(<span class="s">'Привіт, '</span>, name, <span class="s">'!'</span>)     <span class="c"># Привіт,  Olga !</span>
+<span class="f">print</span>(<span class="s">'Привіт, '</span> + name + <span class="s">'!'</span>)     <span class="c"># Привіт, Olga!</span></pre>
+</section>
+
+<section id="quiz">
+<h2>9. Перевірте себе</h2>
+<div class="bar"><i id="qbar" style="width:0"></i></div>
+<div id="qbox"></div>
+</section>
+</main>
+<footer>Навчальний сайт за матеріалами підручника, тема 17. Успіхів у програмуванні! 🐍</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+// Демо запуску програми
+$("runDemo").onclick=()=>{
+ const lines=["Додавання двох чисел","Перше число: 5","Друге число: 5","Сума чисел: 10"];
+ const o=$("demoOut");o.textContent="= RESTART: first program.py";let i=0;
+ const t=setInterval(()=>{o.textContent+="\n"+lines[i++];if(i>=lines.length){clearInterval(t);o.textContent+="\n>>> ";}},450);
+};
+
+// Лабораторія змінної
+function vcheck(){
+ const n=$("vn").value,v=$("vv").value.trim();let m=[];
+ const okName=/^[A-Za-z_][A-Za-z0-9_]*$/.test(n);
+ m.push(okName?'<span class="ok">✔ Ім’я допустиме</span>':'<span class="bad">✘ Ім’я недопустиме: тільки латинські літери, цифри, _; не з цифри</span>');
+ let t,code;
+ if(v==="True"||v==="False"){t="bool";code=v}
+ else if(/^-?\d+$/.test(v)){t="int";code=v}
+ else if(/^-?\d*\.\d+$/.test(v)){t="float";code=v}
+ else{t="str";code="'"+v+"'"}
+ m.push('Тип даних: <span class="badge">'+t+'</span>');
+ m.push('<code>'+esc(n)+' = '+esc(code)+'</code>');
+ $("vres").innerHTML=m.join("<br>");
+}
+$("vn").oninput=$("vv").oninput=vcheck;vcheck();
+
+// Пісочниця print
+function pr(){
+ const items=$("pv").value.split(";").map(s=>s.trim()).filter(s=>s!=="");
+ const sep=$("ps").value,endv=$("pe").value;
+ const fmt=x=>/^-?\d+(\.\d+)?$/.test(x)?x:"'"+x+"'";
+ const un=s=>s.replace(/\\n/g,"\n").replace(/\\t/g,"\t");
+ $("pcode").textContent="print("+items.map(fmt).join(", ")+", sep='"+$("ps").value+"', end='"+endv+"')";
+ $("pout").textContent=items.join(un(sep))+un(endv)+"▌";
+}
+["pv","ps","pe"].forEach(i=>$(i).oninput=pr);pr();
+
+// Периметр
+function per(){
+ const a=+$("ta").value,b=+$("tb").value,c=+$("tc").value;
+ const P=Math.round((a+b+c)*1e6)/1e6;
+ $("tout").textContent="P = "+(Number.isInteger(P)?P:P);
+}
+["ta","tb","tc"].forEach(i=>$(i).oninput=per);per();
+
+// Тест
+const Q=[
+{q:"Що таке алгоритм?",o:["Набір чітких і послідовних інструкцій для виконання завдання","Мова програмування","Вид комп’ютера","Програма для малювання"],a:0,e:"Алгоритм — це набір чітких послідовних інструкцій."},
+{q:"Хто розробив мову Python?",o:["Білл Гейтс","Гвідо ван Россум","Стів Джобс","Лінус Торвальдс"],a:1,e:"Python розробив Гвідо ван Россум, перша версія вийшла 1991 року."},
+{q:"Що виконує програмний код, читаючи команди одну за одною?",o:["Компілятор","Алфавіт","Інтерпретатор","Коментар"],a:2,e:"Інтерпретатор читає кожну команду, перетворює її на машинний код і виконує."},
+{q:"Яка команда в IDLE запускає програму?",o:["File → Save","Run → Run Module","Edit → Copy","Options → Window"],a:1,e:"Програму запускають через Run → Run Module (F5)."},
+{q:"Яким символом починається однорядковий коментар?",o:["//","$","#","?"],a:2,e:"Однорядковий коментар починається з символу «решітка» #."},
+{q:"Яке ім’я змінної допустиме в Python?",o:["2name","my-var","_price","user name"],a:2,e:"Ім’я може починатися з літери або підкреслення; пробіли та дефіс не дозволені."},
+{q:"Скільки різних змінних: age, Age, AGE?",o:["Одна","Дві","Три","Жодної"],a:2,e:"Назви змінних чутливі до регістру, тому це три різні змінні."},
+{q:"Який тип даних має значення 3.1415926?",o:["int","str","bool","float"],a:3,e:"Числа з рухомою комою мають тип float."},
+{q:"Що виведе print(int(3.5))?",o:["3.5","3","4","'3.5'"],a:1,e:"int() відкидає дробову частину: результат 3."},
+{q:"Що виведе print(1, 2, 3, sep=':')?",o:["1 2 3","1:2:3","123","1,2,3"],a:1,e:"Параметр sep задає роздільник між значеннями."},
+{q:"Що означає end='\\n' у print()?",o:["Роздільник між значеннями","Новий рядок у кінці виводу","Кінець програми","Помилку"],a:1,e:"end — символ у кінці виводу; \\n — перехід на новий рядок (за замовчуванням)."},
+{q:"Що виведе print('5 + 7 =', 5 + 7)?",o:["5 + 7 = 57","12","5 + 7 = 12","Помилку"],a:2,e:"Рядок виводиться як є, а 5 + 7 обчислюється: 5 + 7 = 12."}
+];
+let qi=0,score=0,locked=false;
+function show(){
+ const box=$("qbox");$("qbar").style.width=(qi/Q.length*100)+"%";
+ if(qi>=Q.length){
+  const p=Math.round(score/Q.length*100);
+  const msg=p>=90?"Відмінно! Ви засвоїли тему 🏆":p>=60?"Добре! Повторіть те, де були помилки 👍":"Варто ще раз прочитати матеріал 📚";
+  box.innerHTML='<h3>Результат: '+score+' з '+Q.length+' ('+p+'%)</h3><p>'+msg+'</p><button id="rs">Пройти ще раз</button>';
+  $("rs").onclick=()=>{qi=0;score=0;show()};return;}
+ const q=Q[qi];locked=false;
+ box.innerHTML='<p style="color:var(--mut);margin:0">Питання '+(qi+1)+' з '+Q.length+'</p><h3 style="margin-top:4px">'+esc(q.q)+'</h3>'+
+ q.o.map((t,i)=>'<button class="opt" data-i="'+i+'">'+esc(t)+'</button>').join("")+'<p id="fb"></p>';
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  if(locked)return;locked=true;const i=+b.dataset.i;
+  box.querySelectorAll(".opt")[q.a].classList.add("right");
+  if(i===q.a){score++;$("fb").innerHTML='<span class="ok">✔ Правильно!</span> '+esc(q.e)}
+  else{b.classList.add("wrong");$("fb").innerHTML='<span class="bad">✘ Неправильно.</span> '+esc(q.e)}
+  const n=document.createElement("button");n.textContent=qi===Q.length-1?"Показати результат":"Далі →";
+  n.onclick=()=>{qi++;show()};$("fb").after(n);
+ });
+}
+show();
+</script>
+</body>
+</html>
